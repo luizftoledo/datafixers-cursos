@@ -3,11 +3,12 @@
 import argparse,json,re
 from pathlib import Path
 parser=argparse.ArgumentParser();parser.add_argument('--root',type=Path,default=Path('.'));args=parser.parse_args();root=args.root.resolve()
-tag='<script defer src="/assets/course-banner.js?v=20261028-course3" data-df-course-loader></script>'
+tag='<script defer src="/assets/course-banner.js?v=20261211" data-df-course-loader></script>'
 excluded={'.git','node_modules','.wrangler','.venv','venv','_worker','output','test-results','playwright-report'}
 changed=[];total=0
 for p in root.rglob('*.html'):
  rel=p.relative_to(root)
+ if rel.as_posix()=='ia-criatividade/index.html':continue
  if any(x in excluded for x in rel.parts) or rel.parts[0]=='jose-maria-carvalho':continue
  html=p.read_text(encoding='utf-8');
  if not re.search(r'<(?:html|head|body)\b',html,re.I):continue
