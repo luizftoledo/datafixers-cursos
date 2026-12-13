@@ -150,14 +150,27 @@
         img { background:var(--light-gray); }
     </style>
   <script defer src="/assets/course-banner.js?v=20261028-course3" data-df-course-loader></script>
+    <style>
+      #pw-gate {padding:24px 16px;overflow:auto;text-align:center;box-sizing:border-box}
+      #pw-gate a {color:#a6e3d3;font-size:14px;line-height:1.5;text-decoration:underline;text-underline-offset:4px;margin-bottom:18px}
+      #pw-gate img {background:transparent!important;display:block;margin:0 auto 14px;width:148px;max-width:70vw;height:auto}
+      #pw-gate p {color:#d2d6d4!important}
+      #pw-gate form {width:min(100%,390px);flex-wrap:wrap;justify-content:center}
+      #pw-gate #pw-input {min-width:0;max-width:100%;box-sizing:border-box;flex:1 1 200px}
+      #pw-gate :is(button,input,a):focus-visible {outline:2px solid #a6e3d3!important;outline-offset:3px}
+      #pw-gate #pw-err {color:#ffa5a5!important}
+      @media(max-width:440px){#pw-gate form button{width:100%}}
+      @media(max-height:430px){#pw-gate{justify-content:flex-start!important}}
+    </style>
 </head>
 <body>
     <!-- PASSWORD GATE -->
     <div id="pw-gate" style="position:fixed;inset:0;z-index:9999;background:#111;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:'Inter',sans-serif;">
+        <a href="/"><img alt="Data Fixers" src="https://datafixers.org/assets/datafixers-opening-logo.svg?v=2" width="700" height="150">Voltar aos cursos</a>
         <h1 style="font-family:'Playfair Display',serif;color:#fff;font-size:2.2em;margin-bottom:8px;letter-spacing:-0.03em;">Acesso restrito</h1>
-        <p style="color:rgba(255,255,255,0.5);font-size:0.85em;margin-bottom:28px;">Digite a senha para acessar o conteúdo</p>
+        <p style="color:rgba(255,255,255,0.5);font-size:0.85em;margin-bottom:28px;">Financiamento para investigações · Digite a senha da turma.</p>
         <form onsubmit="return checkPw()" style="display:flex;gap:12px;">
-            <input id="pw-input" type="password" placeholder="Senha" autocomplete="off" style="font-family:'Inter',sans-serif;font-size:1em;padding:14px 22px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;outline:none;width:260px;letter-spacing:0.06em;">
+            <input id="pw-input" aria-label="Senha da turma" type="password" placeholder="Senha" autocomplete="off" style="font-family:'Inter',sans-serif;font-size:1em;padding:14px 22px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:#fff;outline:none;width:260px;letter-spacing:0.06em;">
             <button type="submit" style="font-family:'Inter',sans-serif;font-size:0.8em;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:14px 28px;background:#fff;color:#111;border:none;cursor:pointer;">Entrar</button>
         </form>
         <p id="pw-err" style="color:#e55;font-size:0.78em;margin-top:14px;opacity:0;transition:opacity 0.3s;">Senha incorreta</p>
